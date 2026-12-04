@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('The list')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+	<h1>The list</h1>
+	<table>
+		<thead>
+		<tr><th>Name</th><th>City</th><th>Standing</th></tr>
+		</thead>
+		<tbody>
+		<tr th:each="child : ${children}">
+			<td><a th:href="@{/children/{id}(id=${child.id})}" th:text="${child.name}">Ada Lovelace</a></td>
+			<td th:text="${child.city}">London</td>
+			<td><span class="badge" th:classappend="${child.nice} ? 'nice' : 'naughty'"
+					th:text="${child.nice} ? 'Nice' : 'Naughty'">Nice</span></td>
+		</tr>
+		</tbody>
+	</table>
+</main>
+</body>
+</html>

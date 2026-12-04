@@ -1,0 +1,127 @@
+:root {
+	--red: #b3261e;
+	--green: #1b6b3a;
+	--snow: #fbf8f3;
+	--ink: #1f1b16;
+	--muted: #6b645c;
+	--line: #e6dfd5;
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: var(--ink);
+	background: var(--snow);
+}
+
+body {
+	margin: 0;
+}
+
+.masthead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1rem 2rem;
+	background: var(--red);
+	color: white;
+}
+
+.masthead a {
+	color: white;
+	text-decoration: none;
+}
+
+.brand {
+	font-weight: 700;
+	font-size: 1.25rem;
+}
+
+.masthead nav a {
+	margin-left: 1.5rem;
+}
+
+main {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 2rem;
+}
+
+.lede {
+	color: var(--muted);
+}
+
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.tile {
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: white;
+	color: inherit;
+	text-decoration: none;
+}
+
+.tile .figure {
+	font-size: 2.5rem;
+	font-weight: 700;
+}
+
+.tile .label {
+	color: var(--muted);
+}
+
+.tile.nice .figure {
+	color: var(--green);
+}
+
+.tile.naughty .figure {
+	color: var(--red);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: white;
+}
+
+th, td {
+	padding: 0.6rem 0.8rem;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+}
+
+th {
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.number {
+	text-align: right;
+}
+
+.badge {
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	color: white;
+}
+
+.badge.nice {
+	background: var(--green);
+}
+
+.badge.naughty {
+	background: var(--red);
+}
+
+.sold-out td {
+	color: var(--muted);
+}
+
+a {
+	color: var(--green);
+}

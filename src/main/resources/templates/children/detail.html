@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${child.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+	<p><a th:href="@{/children}">← The list</a></p>
+	<h1 th:text="${child.name}">Ada Lovelace</h1>
+	<p class="lede">
+		<span th:text="${child.city}">London</span> ·
+		<span class="badge" th:classappend="${child.nice} ? 'nice' : 'naughty'"
+				th:text="${child.nice} ? 'Nice' : 'Naughty'">Nice</span>
+	</p>
+	<h2>Wishlist</h2>
+	<p th:if="${#lists.isEmpty(wishlist)}">No wishes yet.</p>
+	<table th:unless="${#lists.isEmpty(wishlist)}">
+		<thead>
+		<tr><th>Toy</th><th>Category</th><th>Status</th></tr>
+		</thead>
+		<tbody>
+		<tr th:each="item : ${wishlist}">
+			<td th:text="${item.toy}">Telescope</td>
+			<td th:text="${item.category}">Science</td>
+			<td th:text="${#strings.capitalize(#strings.toLowerCase(item.status))}">Requested</td>
+		</tr>
+		</tbody>
+	</table>
+</main>
+</body>
+</html>

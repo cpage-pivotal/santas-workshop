@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${title} + ' · Santa\'s Workshop'">Santa's Workshop</title>
+	<link rel="stylesheet" th:href="@{/css/workshop.css}">
+</head>
+<body>
+<header th:fragment="header" class="masthead">
+	<a class="brand" th:href="@{/}">🎅 Santa's Workshop</a>
+	<nav>
+		<a th:href="@{/children}">The list</a>
+		<a th:href="@{/toys}">Toy catalog</a>
+	</nav>
+</header>
+</body>
+</html>

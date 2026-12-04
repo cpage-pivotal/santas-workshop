@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+	<h1>Welcome to the workshop</h1>
+	<p class="lede">The elves' view of the season: who's on the list, what they wished for, and what's on the shelves.</p>
+	<section class="tiles">
+		<a class="tile nice" th:href="@{/children}">
+			<span class="figure" th:text="${summary.nice}">6</span>
+			<span class="label">nice</span>
+		</a>
+		<a class="tile naughty" th:href="@{/children}">
+			<span class="figure" th:text="${summary.naughty}">2</span>
+			<span class="label">naughty</span>
+		</a>
+		<div class="tile">
+			<span class="figure" th:text="${summary.wishes}">13</span>
+			<span class="label">wishes</span>
+		</div>
+		<a class="tile" th:href="@{/toys}">
+			<span class="figure" th:text="${summary.toys}">10</span>
+			<span class="label">toys in the catalog</span>
+		</a>
+	</section>
+</main>
+</body>
+</html>

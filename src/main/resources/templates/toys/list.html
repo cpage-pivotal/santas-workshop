@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Toy catalog')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+	<h1>Toy catalog</h1>
+	<table>
+		<thead>
+		<tr><th>Toy</th><th>Category</th><th class="number">On the shelves</th></tr>
+		</thead>
+		<tbody>
+		<tr th:each="toy : ${toys}" th:classappend="${toy.inStock} ? '' : 'sold-out'">
+			<td th:text="${toy.name}">Rocking horse</td>
+			<td th:text="${toy.category}">Classic</td>
+			<td class="number" th:text="${toy.inStock} ? ${toy.stock} : 'Out of stock'">12</td>
+		</tr>
+		</tbody>
+	</table>
+</main>
+</body>
+</html>

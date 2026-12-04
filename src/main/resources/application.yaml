@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: santas-workshop
+  datasource:
+    # In memory: the workshop starts from data.sql every time, and needs no bound service.
+    url: jdbc:h2:mem:workshop
+  thymeleaf:
+    cache: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
