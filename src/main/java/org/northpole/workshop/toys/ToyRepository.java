@@ -7,7 +7,8 @@ import org.springframework.data.repository.ListCrudRepository;
 
 interface ToyRepository extends ListCrudRepository<Toy, Long> {
 
-	@Query("SELECT * FROM toy ORDER BY name")
+	@Query("SELECT * FROM toy ORDER BY LOWER(name)")
 	List<Toy> catalog();
+
 
 }
