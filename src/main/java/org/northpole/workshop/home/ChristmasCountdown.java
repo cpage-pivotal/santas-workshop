@@ -12,13 +12,13 @@ final class ChristmasCountdown {
 	static String text(LocalDate today) {
 		LocalDate christmasEve = LocalDate.of(today.getYear(), 12, 24);
 		if (today.isEqual(christmasEve)) {
-			return "It's Christmas Eve!";
+			return "🎄 It's Christmas Eve!";
 		}
 		if (today.isAfter(christmasEve)) {
 			christmasEve = christmasEve.plusYears(1);
 		}
 		long days = ChronoUnit.DAYS.between(today, christmasEve);
-		return days + " days until Christmas Eve";
+		return "🎄 " + days + " days until Christmas Eve";
 	}
 
 }
