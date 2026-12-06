@@ -1,5 +1,7 @@
 package org.northpole.workshop.home;
 
+import java.time.LocalDate;
+
 import org.northpole.workshop.children.ChildService;
 import org.northpole.workshop.children.Standing;
 import org.northpole.workshop.toys.ToyCatalog;
@@ -26,6 +28,7 @@ class HomeController {
 
 	@GetMapping("/")
 	String home(Model model) {
+		model.addAttribute("countdown", ChristmasCountdown.text(LocalDate.now()));
 		model.addAttribute("summary", new WorkshopSummary(this.children.count(Standing.NICE),
 				this.children.count(Standing.NAUGHTY), this.toys.count(), this.wishlists.count()));
 		return "index";

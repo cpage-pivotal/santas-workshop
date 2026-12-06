@@ -125,3 +125,10 @@ th {
 a {
 	color: var(--green);
 }
+
+.countdown {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #b91c1c;
+	margin: 0;
+}
