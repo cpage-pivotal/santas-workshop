@@ -37,11 +37,11 @@ class HomeControllerTests {
 		given(this.children.count(any())).willReturn(0L);
 		given(this.toys.count()).willReturn(0L);
 		given(this.wishlists.count()).willReturn(0L);
-		given(this.countdown.text(any())).willReturn("It's Christmas Eve!");
+		given(this.countdown.text(any())).willReturn("🎄 Ho ho ho — it's Christmas Eve! 🎅");
 
 		assertThat(this.mvc.get().uri("/")).hasStatusOk()
 			.bodyText()
-			.contains("It&#39;s Christmas Eve!");
+			.contains("Ho ho ho");
 	}
 
 }

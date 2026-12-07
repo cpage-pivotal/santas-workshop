@@ -16,9 +16,9 @@ public class Countdown {
 		}
 		long days = ChronoUnit.DAYS.between(today, christmasEve);
 		if (days == 0) {
-			return "It's Christmas Eve!";
+			return "🎄 Ho ho ho — it's Christmas Eve! 🎅";
 		}
-		return days + (days == 1 ? " day until Christmas Eve" : " days until Christmas Eve");
+		return "🎄 " + days + (days == 1 ? " day until Christmas Eve! 🎁" : " days until Christmas Eve! 🎁");
 	}
 
 }
