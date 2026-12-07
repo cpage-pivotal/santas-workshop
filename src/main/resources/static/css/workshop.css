@@ -43,6 +43,12 @@ main {
 	padding: 2rem;
 }
 
+.countdown {
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--red);
+}
+
 .lede {
 	color: var(--muted);
 }
